@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-WEARS | Premium Footwear</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --highlight-color: #e94560;
+            --light-color: #f9f9f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: var(--light-color);
+            padding-top: 80px;
+        }
+        
+        /* Navigation */
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--highlight-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--highlight-color) !important;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(22, 33, 62, 0.9)), url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 60px;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-price {
+            color: var(--highlight-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .badge-custom {
+            background-color: var(--highlight-color);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        
+        /* Pages */
+        .page-header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 50px;
+        }
+        
+        .page-title {
+            font-weight: 800;
+            font-size: 3rem;
+        }
+        
+        /* About Section */
+        .about-img {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background-color: var(--accent-color);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control:focus {
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 0 0.25rem rgba(233, 69, 96, 0.25);
+        }
+        
+        .btn-custom {
+            background-color: var(--highlight-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-custom:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        /* Services */
+        .service-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            height: 100%;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-card:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--highlight-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card:hover .service-icon {
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer h5 {
+            color: var(--highlight-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--highlight-color);
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--highlight-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #aaa;
+        }
+        
+        /* Cart Modal */
+        .cart-modal-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-shop"></i> F-WEARS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" onclick="loadPage('about')">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services" onclick="loadPage('services')">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" onclick="loadPage('contact')">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products" onclick="loadPage('products')">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="bi bi-cart3"></i> Cart <span class="badge bg-danger rounded-pill" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <div id="page-content">
+        <!-- Home Page Content (Default) -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h1 class="hero-title">Step into Style with F-WEARS</h1>
+                            <p class="hero-subtitle">Discover the perfect blend of comfort, style, and durability in our exclusive collection of premium footwear for every occasion.</p>
+                            <a href="#products" class="btn btn-custom btn-lg" onclick="loadPage('products')">Shop Now</a>
+                        </div>
+                        <div class="col-lg-6">
+                            <!-- Hero image will be background -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="container py-5">
+                <div class="row mb-5">
+                    <div class="col-12 text-center">
+                        <h2 class="display-5 fw-bold">Featured Products</h2>
+                        <p class="text-muted">Our most popular shoes this season</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <!-- Product 1 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card">
+                            <span class="badge badge-custom">New</span>
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="card-img-top product-img" alt="Running Shoes">
+                            <div class="card-body">
+                                <h5 class="card-title">Nike Air Max 270</h5>
+                                <p class="card-text">Ultra-comfortable running shoes with maximum cushioning for all-day comfort.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$129.99</span>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToCart('Nike Air Max 270', 129.99, 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card">
+                            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="card-img-top product-img" alt="Casual Shoes">
+                            <div class="card-body">
+                                <h5 class="card-title">Adidas Classic</h5>
+                                <p class="card-text">Timeless casual shoes perfect for everyday wear with superior comfort.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$89.99</span>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToCart('Adidas Classic', 89.99, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card">
+                            <span class="badge badge-custom bg-success">Sale</span>
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="card-img-top product-img" alt="Formal Shoes">
+                            <div class="card-body">
+                                <h5 class="card-title">Cole Haan Dress Shoes</h5>
+                                <p class="card-text">Elegant formal shoes crafted from premium leather for business and special occasions.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$159.99</span>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToCart('Cole Haan Dress Shoes', 159.99, 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product 4 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card">
+                            <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="card-img-top product-img" alt="Basketball Shoes">
+                            <div class="card-body">
+                                <h5 class="card-title">Jordan Pro Court</h5>
+                                <p class="card-text">High-performance basketball shoes with superior ankle support and traction.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="product-price">$149.99</span>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="addToCart('Jordan Pro Court', 149.99, 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="bg-light py-5">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 text-center">
+                            <h3 class="mb-3">Subscribe to Our Newsletter</h3>
+                            <p class="mb-4">Get the latest updates on new products, exclusive offers, and style tips.</p>
+                            <div class="input-group mb-3">
+                                <input type="email" class="form-control" placeholder="Enter your email" id="newsletterEmail">
+                                <button class="btn btn-custom" type="button" onclick="subscribeNewsletter()">Subscribe</button>
+                            </div>
+                            <p class="text-muted small">By subscribing, you agree to our Privacy Policy and consent to receive updates from F-WEARS.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- About Us Page (Hidden by default) -->
+    <div id="about-page" class="d-none">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">About F-WEARS</h1>
+                <p class="lead">Our story, mission, and commitment to quality footwear</p>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Our Store" class="img-fluid about-img">
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Our Story</h2>
+                    <p>Founded in 2010, F-WEARS began as a small family-owned shoe store with a passion for quality footwear. What started as a single storefront has grown into a nationally recognized brand with multiple locations and a thriving online presence.</p>
+                    <p>Our mission has always been to provide customers with comfortable, stylish, and durable shoes that don't compromise on quality. We believe that the right pair of shoes can boost confidence and enhance everyday experiences.</p>
+                    <p>Today, we continue to uphold our founding values while embracing innovation in design and sustainability in manufacturing.</p>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-12 text-center mb-5">
+                    <h2>Why Choose F-WEARS?</h2>
+                    <p class="text-muted">What sets us apart from the competition</p>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-award"></i>
+                        </div>
+                        <h4>Premium Quality</h4>
+                        <p>We source materials from trusted suppliers and conduct rigorous quality checks to ensure every pair meets our high standards.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h4>Free Shipping</h4>
+                        <p>Enjoy free standard shipping on all orders over $50. Fast delivery options available for your convenience.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon mx-auto">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </div>
+                        <h4>Easy Returns</h4>
+                        <p>Not satisfied with your purchase? We offer a 30-day return policy with no questions asked.</p>
+                    </div>
+                </div>
+            </div>
+            
+           
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page (Hidden by default) -->
+    <div id="services-page" class="d-none">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Our Services</h1>
+                <p class="lead">Beyond just shoes - comprehensive footwear solutions</p>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="display-5 fw-bold mb-4">What We Offer</h2>
+                    <p class="lead">At F-WEARS, we provide more than just shoes. We offer a complete footwear experience with services designed to enhance your satisfaction.</p>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-rulers"></i>
+                        </div>
+                        <h4>Professional Fitting</h4>
+                        <p>Our trained specialists provide precise foot measurements and fitting recommendations to ensure perfect comfort and support.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-brush"></i>
+                        </div>
+                        <h4>Shoe Customization</h4>
+                        <p>Personalize your shoes with custom colors, materials, and engravings to create a unique pair that reflects your style.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h4>Repair & Restoration</h4>
+                        <p>Extend the life of your favorite shoes with our expert repair services, from sole replacement to leather restoration.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h4>Express Delivery</h4>
+                        <p>Get your shoes delivered within 24 hours in selected areas. We prioritize fast and reliable shipping for all our customers.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                        <h4>Easy Exchange</h4>
+                        <p>Changed your mind? Our hassle-free exchange policy makes it easy to get the perfect size or style.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <h4>24/7 Support</h4>
+                        <p>Our customer service team is available round the clock to answer questions and resolve any issues you may have.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <h3 class="mb-4">Service Packages</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Price</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic Cleaning & Polish</td>
+                                    <td>$15</td>
+                                    <td>1-2 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Premium Restoration</td>
+                                    <td>$45+</td>
+                                    <td>3-5 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Sole Replacement</td>
+                                    <td>$30+</td>
+                                    <td>2-4 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Custom Color Design</td>
+                                    <td>$60+</td>
+                                    <td>5-7 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Express Repair (Priority)</td>
+                                    <td>+50%</td>
+                                    <td>24 hours</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Book a Service</h3>
+                        <form id="serviceForm">
+                            <div class="mb-3">
+                                <label for="serviceType" class="form-label">Service Type</label>
+                                <select class="form-select" id="serviceType">
+                                    <option selected>Select a service</option>
+                                    <option value="fitting">Professional Fitting</option>
+                                    <option value="customization">Shoe Customization</option>
+                                    <option value="repair">Repair & Restoration</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="serviceDate" class="form-label">Preferred Date</label>
+                                <input type="date" class="form-control" id="serviceDate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="serviceNotes" class="form-label">Additional Notes</label>
+                                <textarea class="form-control" id="serviceNotes" rows="3" placeholder="Tell us about your specific needs..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-custom w-100">Book Now</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page (Hidden by default) -->
+    <div id="contact-page" class="d-none">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Contact Us</h1>
+                <p class="lead">Get in touch with our team</p>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Your Message</label>
+                                <textarea class="form-control" id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-custom">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mt-5 mt-lg-0">
+                    <h3 class="mb-4">Contact Information</h3>
+                    <div class="mb-4">
+                        <h5><i class="bi bi-geo-alt text-primary me-2"></i> Our Store</h5>
+                        <p>123 Fashion Street, Style District<br>New York, NY 10001</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-telephone text-primary me-2"></i> Phone Numbers</h5>
+                        <p>Main: (212) 555-7890<br>Support: (212) 555-7891</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-envelope text-primary me-2"></i> Email</h5>
+                        <p>info@fwears.com<br>support@fwears.com</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="bi bi-clock text-primary me-2"></i> Business Hours</h5>
+                        <p>Monday-Friday: 9am-8pm<br>Saturday: 10am-7pm<br>Sunday: 11am-6pm</p>
+                    </div>
+                    
+                    <h5 class="mb-3">Follow Us</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <h3 class="mb-4">Store Locations</h3>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">New York Flagship</h5>
+                            <p class="card-text">123 Fashion Street, Style District, NY 10001</p>
+                            <p><strong>Hours:</strong> Mon-Fri 9am-8pm, Sat 10am-7pm, Sun 11am-6pm</p>
+                            <p><strong>Phone:</strong> (212) 555-7890</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Los Angeles Store</h5>
+                            <p class="card-text">456 Sunset Boulevard, Hollywood, CA 90028</p>
+                            <p><strong>Hours:</strong> Mon-Fri 10am-9pm, Sat 10am-8pm, Sun 12pm-6pm</p>
+                            <p><strong>Phone:</strong> (323) 555-4567</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Chicago Store</h5>
+                            <p class="card-text">789 Magnificent Mile, Chicago, IL 60611</p>
+                            <p><strong>Hours:</strong> Mon-Fri 10am-8pm, Sat 10am-7pm, Sun 12pm-5pm</p>
+                            <p><strong>Phone:</strong> (312) 555-2345</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page (Hidden by default) -->
+    <div id="products-page" class="d-none">
+        <div class="page-header">
+            <div class="container">
+                <h1 class="page-title">Our Products</h1>
+                <p class="lead">Explore our extensive collection of footwear</p>
+            </div>
+        </div>
+        
+        <div class="container py-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2>All Shoes</h2>
+                        <div class="d-flex">
+                            <select class="form-select me-2" id="categoryFilter" style="width: auto;">
+                                <option value="all">All Categories</option>
+                                <option value="running">Running</option>
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                                <option value="sports">Sports</option>
+                            </select>
+                            <select class="form-select" id="sortFilter" style="width: auto;">
+                                <option value="featured">Featured</option>
+                                <option value="low-high">Price: Low to High</option>
+                                <option value="high-low">Price: High to Low</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" id="productsContainer">
+                <!-- Products will be loaded dynamically by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5><i class="bi bi-shop"></i> F-WEARS</h5>
+                    <p>Premium footwear for every step of your journey. Quality, comfort, and style since 2010.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#about" onclick="loadPage('about')">About Us</a></li>
+                        <li><a href="#services" onclick="loadPage('services')">Services</a></li>
+                        <li><a href="#products" onclick="loadPage('products')">Products</a></li>
+                        <li><a href="#contact" onclick="loadPage('contact')">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Customer Service</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><i class="bi bi-geo-alt me-2"></i> 123 Fashion Street, NY 10001</li>
+                        <li><i class="bi bi-telephone me-2"></i> (212) 555-7890</li>
+                        <li><i class="bi bi-envelope me-2"></i> info@fwears.com</li>
+                    </ul>
+                    <div class="mt-3">
+                        <h6>Newsletter</h6>
+                        <div class="input-group input-group-sm">
+                            <input type="email" class="form-control" placeholder="Your email">
+                            <button class="btn btn-outline-light" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 F-WEARS. All rights reserved. | Designed with passion for footwear enthusiasts</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Your Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems">
+                        <!-- Cart items will be loaded here -->
+                        <p class="text-center" id="emptyCartMessage">Your cart is empty</p>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <h5>Total: $<span id="cartTotal">0.00</span></h5>
+                        <div>
+                            <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Continue Shopping</button>
+                            <button type="button" class="btn btn-custom" id="checkoutBtn">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Shopping cart functionality
+        let cart = [];
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there's a page hash in the URL
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                loadPage(hash);
+            }
+            
+            // Load products for products page
+            loadProducts();
+        });
+        
+        // Page navigation function
+        function loadPage(page) {
+            // Hide all pages
+            document.getElementById('home-page').classList.add('d-none');
+            document.getElementById('about-page').classList.add('d-none');
+            document.getElementById('services-page').classList.add('d-none');
+            document.getElementById('contact-page').classList.add('d-none');
+            document.getElementById('products-page').classList.add('d-none');
+            
+            // Show the selected page
+            document.getElementById(`${page}-page`).classList.remove('d-none');
+            
+            // Update URL hash without scrolling
+            history.pushState(null, null, `#${page}`);
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Set home as active if no specific page or home page
+            if (page === 'home' || !page) {
+                document.querySelector('a[href="index.html"]').classList.add('active');
+            } else {
+                const activeLink = document.querySelector(`a[href="#${page}"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Add to cart function
+        function addToCart(name, price, image) {
+            // Check if item already in cart
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show notification
+            showNotification(`${name} added to cart!`);
+        }
+        
+        // Update cart display
+        function updateCartDisplay() {
+            // Update cart count in navbar
+            const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = cartCount;
+            
+            // Update cart modal if open
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalElement = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center" id="emptyCartMessage">Your cart is empty</p>';
+                cartTotalElement.textContent = '0.00';
+                return;
+            }
+            
+            // Remove empty message if present
+            const emptyMessage = document.getElementById('emptyCartMessage');
+            if (emptyMessage) emptyMessage.remove();
+            
+            // Build cart items HTML
+            let cartHTML = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                <div class="cart-modal-item">
+                    <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                    <div class="flex-grow-1">
+                        <h6>${item.name}</h6>
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <span class="text-muted">$${item.price.toFixed(2)} × ${item.quantity}</span>
+                            </div>
+                            <div>
+                                <span class="fw-bold">$${itemTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, -1)">-</button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${index}, 1)">+</button>
+                            <button class="btn btn-sm btn-outline-danger ms-3" onclick="removeFromCart(${index})">Remove</button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = cartHTML;
+            cartTotalElement.textContent = total.toFixed(2);
+        }
+        
+        // Update item quantity in cart
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            
+            // Remove item if quantity is 0 or less
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            
+            updateCartDisplay();
+        }
+        
+        // Remove item from cart
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+            showNotification('Item removed from cart');
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'position-fixed top-0 end-0 p-3';
+            notification.style.zIndex = '1060';
+            notification.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header bg-primary text-white">
+                        <strong class="me-auto">F-WEARS</strong>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Load products for products page
+        function loadProducts() {
+            const products = [
+                {
+                    id: 1,
+                    name: "Nike Air Max 270",
+                    price: 129.99,
+                    category: "running",
+                    image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Ultra-comfortable running shoes with maximum cushioning"
+                },
+                {
+                    id: 2,
+                    name: "Adidas Classic",
+                    price: 89.99,
+                    category: "casual",
+                    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Timeless casual shoes perfect for everyday wear"
+                },
+                {
+                    id: 3,
+                    name: "Cole Haan Dress Shoes",
+                    price: 159.99,
+                    category: "formal",
+                    image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Elegant formal shoes crafted from premium leather"
+                },
+                {
+                    id: 4,
+                    name: "Jordan Pro Court",
+                    price: 149.99,
+                    category: "sports",
+                    image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "High-performance basketball shoes with superior support"
+                },
+                {
+                    id: 5,
+                    name: "Timberland Boots",
+                    price: 189.99,
+                    category: "casual",
+                    image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Durable waterproof boots for outdoor adventures"
+                },
+                {
+                    id: 6,
+                    name: "Converse Chuck Taylor",
+                    price: 65.99,
+                    category: "casual",
+                    image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Classic canvas sneakers that never go out of style"
+                },
+                {
+                    id: 7,
+                    name: "New Balance Running",
+                    price: 119.99,
+                    category: "running",
+                    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Stability running shoes with excellent arch support"
+                },
+                {
+                    id: 8,
+                    name: "Allen Edmonds Oxford",
+                    price: 249.99,
+                    category: "formal",
+                    image: "https://images.unsplash.com/photo-1531316373883-b7c5a8d8446e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+                    description: "Handcrafted leather oxford shoes for formal occasions"
+                }
+            ];
+            
+            // Store products globally
+            window.allProducts = products;
+            
+            // Render products
+            renderProducts(products);
+            
+            // Add event listeners to filters
+            document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+            document.getElementById('sortFilter').addEventListener('change', filterProducts);
+        }
+        
+        // Render products to the page
+        function renderProducts(products) {
+            const container = document.getElementById('productsContainer');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center"><p>No products found matching your criteria.</p></div>';
+                return;
+            }
+            
+            let productsHTML = '';
+            
+            products.forEach(product => {
+                productsHTML += `
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card product-card">
+                        <img src="${product.image}" class="card-img-top product-img" alt="${product.name}">
+                        <div class="card-body">
+                            <h5 class="card-title">${product.name}</h5>
+                            <p class="card-text">${product.description}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">$${product.price.toFixed(2)}</span>
+                                <button class="btn btn-outline-primary btn-sm" onclick="addToCart('${product.name}', ${product.price}, '${product.image}')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = productsHTML;
+        }
+        
+        // Filter and sort products
+        function filterProducts() {
+            const category = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            let filteredProducts = [...window.allProducts];
+            
+            // Filter by category
+            if (category !== 'all') {
+                filteredProducts = filteredProducts.filter(product => product.category === category);
+            }
+            
+            // Sort products
+            switch(sort) {
+                case 'low-high':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'high-low':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    // For demo, we'll sort by ID (higher ID = newer)
+                    filteredProducts.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    // Featured - keep original order
+                    break;
+            }
+            
+            renderProducts(filteredProducts);
+        }
+        
+        // Form submissions
+        document.getElementById('serviceForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Service booking request submitted successfully!');
+            this.reset();
+        });
+        
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        // Newsletter subscription
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                showNotification('Thank you for subscribing to our newsletter!');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                showNotification('Please enter a valid email address.');
+            }
+        }
+        
+        // Checkout button
+        document.getElementById('checkoutBtn')?.addEventListener('click', function() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty. Add some items first!');
+                return;
+            }
+            
+            showNotification('Proceeding to checkout...');
+            
+            // In a real application, this would redirect to a checkout page
+            setTimeout(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('cartModal'));
+                modal.hide();
+                
+                // Clear cart
+                cart = [];
+                updateCartDisplay();
+                
+                showNotification('Order placed successfully! Thank you for shopping with F-WEARS.');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
